@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ─── Twitter/X color palette — light mode ─────────────────────────────────── */
+:root {
+  --background: #ffffff;
+  --surface:    #f7f9f9;
+  --border:     #eff3f4;
+  --text-primary:   #0f1419;
+  --text-secondary: #536471;
+}
+
+/* ─── Twitter/X color palette — dark mode ──────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --surface:    #16181c;
+    --border:     #2f3336;
+    --text-primary:   #e7e9ea;
+    --text-secondary: #71767b;
+  }
+}
+
+/* ─── Tailwind theme ────────────────────────────────────────────────────────── */
+@theme inline {
+  --font-sans: var(--font-gitlab-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-background:     var(--background);
+  --color-surface:        var(--surface);
+  --color-border:         var(--border);
+  --color-text-primary:   var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+
+  /* Twitter blue scale — #1D9BF0 as 500 */
+  --color-twitter-50:  #e8f5fe;
+  --color-twitter-100: #cce8fd;
+  --color-twitter-200: #99d1fb;
+  --color-twitter-300: #66baf9;
+  --color-twitter-400: #33a3f7;
+  --color-twitter-500: #1d9bf0;
+  --color-twitter-600: #0c82d3;
+  --color-twitter-700: #0a68a8;
+  --color-twitter-800: #074e7d;
+  --color-twitter-900: #053452;
+  --color-twitter-950: #021a29;
+
+  /* Animations */
+  --animate-post-in: post-in 0.2s ease both;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────────── */
+@keyframes post-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tj-toast-in-right {
+  from { opacity: 0; transform: translateX(120%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes tj-toast-out-right {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(120%); }
+}
+
+/* ─── Sonner — slide từ phải ───────────────────────────────────────────────── */
+[data-sonner-toaster][data-x-position="right"] {
+  --width: 380px;
+}
+
+[data-sonner-toaster][data-x-position="right"] [data-sonner-toast] {
+  animation: tj-toast-in-right 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-sonner-toaster][data-x-position="right"] [data-sonner-toast][data-removed="true"] {
+  animation: tj-toast-out-right 0.25s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+/* Hide scrollbar — keep scrollability */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Text selection */
+::selection {
+  background-color: color-mix(in srgb, #1d9bf0 30%, transparent);
+}
+
+/* ─── User preferences (toggle bằng JS qua <html> classes) ──────────────────── */
+
+/* Giảm chuyển động — vô hiệu mọi animation/transition */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Mật độ gọn — giảm padding tiêu chuẩn */
+html.compact {
+  font-size: 0.95rem;
+}
+
+/* Cỡ chữ lớn — tăng nhẹ font-size gốc */
+html.large-text {
+  font-size: 1.0625rem;
+}
+
+/* Auto-play video — khi tắt, các video sẽ tự pause khi script đọc data-autoplay="off".
+   Đây chỉ là contract cho component phát video; CSS không tự thực thi. */
